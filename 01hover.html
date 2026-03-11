@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        height: 100vh;
+        background-image: linear-gradient(to right, #ffecd2 0%, #fcb69f 100%);
+      }
+      .hover_wrap {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .hover_wrap figure {
+        width: 400px;
+        margin: 10px;
+        border-radius: 30px;
+        box-shadow: 3px 3px 3px #000;
+        overflow: hidden;
+
+        position: relative;
+      }
+      .hover_wrap figure img {
+        width: 100%;
+        display: block;
+      }
+      .hover_wrap figure figcaption {
+        width: 100%;
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.5);
+        box-sizing: border-box;
+
+        position: absolute;
+        left: 0;
+        bottom: 0;
+      }
+      .hover_wrap figure figcaption h3 {
+        font-size: 24px;
+        margin-bottom: 5px;
+      }
+      .hover_wrap figure figcaption p {
+        font-size: 18px;
+      }
+
+      /* hover effect 1 */
+      .hover_wrap figure.hover1 figcaption {
+        opacity: 0;
+        transition: opacity 0.33s ease-in-out;
+      }
+      .hover_wrap figure.hover1:hover figcaption {
+        opacity: 1;
+      }
+      .hover_wrap figure.hover1 img {
+        transform: scale(1, 1);
+        transition: transform 0.4s ease-in-out;
+      }
+      .hover_wrap figure.hover1:hover img {
+        transform: scale(1.2, 1.2);
+      }
+
+      /* hover effect 2 */
+      .hover_wrap figure.hover2 figcaption {
+        bottom: -120px;
+        transition: all 0.33s ease-in-out;
+      }
+      .hover_wrap figure.hover2:hover figcaption {
+        bottom: 0;
+      }
+      .hover_wrap figure.hover2 img {
+        transform: translateX(0) scale(1.5);
+        transition: all 0.33s ease-in-out;
+      }
+      .hover_wrap figure.hover2:hover img {
+        transform: translateX(30px) scale(1.5);
+      }
+
+      /* hover effect 3 */
+      .hover_wrap figure.hover3 figcaption {
+        opacity: 0.2;
+        left: -400px;
+        transition: all 0.33s ease-in-out;
+      }
+      .hover_wrap figure.hover3:hover figcaption {
+        left: 0;
+      }
+      .hover_wrap figure.hover3 img {
+      }
+      .hover_wrap figure.hover3:hover img {
+        filter: grayscale(100%) blur(5px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hover_wrap">
+      <figure class="hover1">
+        <img src="img/anita-austvika-RowgzTw_cTo-unsplash.jpg" alt="" />
+        <figcaption>
+          <h3>Mouse Hover1</h3>
+          <p>마우스 오버 효과입니다.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="hover2">
+        <img src="img/chang-ko-Nr4ZRsTPw4Y-unsplash.jpg" alt="" />
+        <figcaption>
+          <h3>Mouse Hover2</h3>
+          <p>마우스 오버 효과입니다.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="hover3">
+        <img src="img/gratisography-neon-lightbulb-free-stock-photo.jpg" alt="" />
+        <figcaption>
+          <h3>Mouse Hover3</h3>
+          <p>마우스 오버 효과입니다.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </body>
+</html>

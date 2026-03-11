@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        height: 100vh;
+        background-image: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+      }
+      .hover_wrap {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      figure {
+        width: 400px;
+        margin: 10px;
+        background-color: #000;
+        /* background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 100%); */
+        position: relative;
+        overflow: hidden;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        transition: opacity 0.3s;
+      }
+
+      figure:hover img {
+        opacity: 0.3;
+      }
+
+      /* 가상요소로 선 만들기 */
+      figure::before {
+        content: "";
+        width: 60px;
+        height: 1px;
+        background: rgb(255, 255, 255);
+        position: absolute;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+      }
+      figure::after {
+        content: "";
+        width: 1px;
+        height: 60px;
+        background: rgb(255, 255, 255);
+        position: absolute;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+      }
+
+      /* hover1 */
+      figure.hover1::before {
+        left: 120%;
+        top: 50%;
+        opacity: 0;
+        transition: all 0.3s ease-out;
+      }
+      figure.hover1:hover::before {
+        left: 50%;
+        top: 50%;
+        opacity: 1;
+      }
+      figure.hover1::after {
+        left: 50%;
+        top: 120%;
+        opacity: 0;
+        transition: all 0.3s ease-out;
+      }
+      figure.hover1:hover::after {
+        opacity: 1;
+        left: 50%;
+        top: 50%;
+      }
+
+      /* hover2 */
+      figure.hover2::before {
+        opacity: 0;
+        left: 120%;
+        top: 50%;
+        transition: all 0.3s ease-out;
+      }
+      figure.hover2:hover::before {
+        opacity: 1;
+        left: 50%;
+        top: 50%;
+      }
+
+      figure.hover2::after {
+        opacity: 0;
+        left: 50%;
+        top: -20%;
+
+        transition: all 0.3s ease-out;
+      }
+      figure.hover2:hover::after {
+        opacity: 1;
+        left: 50%;
+        top: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hover_wrap">
+      <figure class="hover1">
+        <img src="img/neom-e75CfMG0Sgo-unsplash.jpg" alt="" />
+      </figure>
+      <figure class="hover2">
+        <img src="img/neom-V8w0gSmxajY-unsplash.jpg" alt="" />
+      </figure>
+    </div>
+  </body>
+</html>

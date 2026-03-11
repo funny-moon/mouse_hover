@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        height: 100vh;
+        background-color: aquamarine;
+      }
+      .hover_wrap {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .effect {
+        width: 400px;
+        height: 266px;
+        margin: 10px;
+        position: relative;
+        perspective: 1000px;
+      }
+      .effect img {
+        display: block;
+        width: 100%;
+      }
+      figure.front {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 10;
+        transform-style: preserve-3d;
+      }
+      figure.back {
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform-style: preserve-3d;
+      }
+      figcaption {
+        width: 80%;
+        padding: 4%;
+        background: rgba(255, 255, 255, 0.5);
+        box-sizing: border-box;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) translateZ(100px);
+        backface-visibility: hidden;
+      }
+      /* hover1 */
+      .effect.hover1 figure.front {
+        transform: rotateY(0);
+        transition: all 1s;
+        backface-visibility: hidden;
+      }
+      .effect.hover1:hover figure.front {
+        transform: rotateY(180deg);
+      }
+      .effect.hover1 figure.back {
+        transform: rotateY(-180deg);
+        transition: all 1s;
+      }
+      .effect.hover1:hover figure.back {
+        transform: rotateY(0);
+      }
+
+      /* hover2 */
+      .effect.hover2 figure.front {
+        transform: rotateX(0);
+        transition: all 1s;
+        backface-visibility: hidden;
+      }
+      .effect.hover2:hover figure.front {
+        transform: rotateX(180deg);
+      }
+      .effect.hover2 figure.back {
+        transform: rotateX(-180deg);
+        transition: all 1s;
+      }
+      .effect.hover2:hover figure.back {
+        transform: rotateX(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hover_wrap">
+      <div class="effect hover1">
+        <figure class="front">
+          <img src="img/neom-e75CfMG0Sgo-unsplash.jpg" alt="" />
+          <figcaption>
+            <h3>Mouse Over</h3>
+            <p>마우스 오버효과 "앞면"입니다</p>
+          </figcaption>
+        </figure>
+        <figure class="back">
+          <img src="img/neom-V8w0gSmxajY-unsplash.jpg" alt="" />
+          <figcaption>
+            <h3>Mouse Over</h3>
+            <p>마우스 오버효과 "뒷면"입니다</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="effect hover2">
+        <figure class="front">
+          <img src="img/anita-austvika-RowgzTw_cTo-unsplash.jpg" alt="" />
+          <figcaption>
+            <h3>Mouse Over</h3>
+            <p>마우스 오버효과 "앞면"입니다</p>
+          </figcaption>
+        </figure>
+        <figure class="back">
+          <img src="img/chang-ko-Nr4ZRsTPw4Y-unsplash.jpg" alt="" />
+          <figcaption>
+            <h3>Mouse Over</h3>
+            <p>마우스 오버효과 "뒷면"입니다</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </body>
+</html>

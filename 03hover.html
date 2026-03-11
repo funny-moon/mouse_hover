@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        height: 100vh;
+        background-image: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+      }
+      .hover_wrap {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      figure {
+        width: 400px;
+        margin: 10px;
+        background-color: #fff;
+        overflow: hidden;
+        position: relative;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        transition: all 0.33s;
+      }
+      figure:hover img {
+        opacity: 0.3;
+      }
+      figcaption {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: #000;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+      }
+      figure.hover1 figcaption {
+        top: 50%;
+        left: 120%;
+        transform: translate(-50%, -50%) rotate(0);
+        opacity: 0;
+        transition: all 0.3s cubic-bezier(0.65, 0.02, 0.22, 1.6);
+      }
+      figure.hover1:hover figcaption {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-360deg);
+        opacity: 1;
+      }
+
+      figure.hover2 figcaption {
+        top: 50%;
+        left: -20%;
+        transform: translate(-50%, -50%) rotate(0);
+        opacity: 0;
+        transition: all 0.3s cubic-bezier(0.15, 1.71, 0.8, 1.39);
+      }
+      figure.hover2:hover figcaption {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-360deg);
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hover_wrap">
+      <figure class="hover1">
+        <img src="img/neom-e75CfMG0Sgo-unsplash.jpg" alt="" />
+        <figcaption>MOUSE OVER</figcaption>
+      </figure>
+      <figure class="hover2">
+        <img src="img/neom-V8w0gSmxajY-unsplash.jpg" alt="" />
+        <figcaption>MOUSE OVER</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>
